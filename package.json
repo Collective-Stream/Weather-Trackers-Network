@@ -1,0 +1,26 @@
+{
+  "name": "weather-trackers-network",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm run build && node scripts/local-worker-preview.mjs",
+    "dev:cloudflare": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "node scripts/local-worker-preview.mjs",
+    "preview:cloudflare": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "deploy": "pnpm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "leaflet": "^1.9.4",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.49.0",
+    "wrangler": "^4.116.0"
+  }
+}
